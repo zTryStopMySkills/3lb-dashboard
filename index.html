@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3LB Beats | Dashboard de Promoción</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <h1>3LB <span class="highlight">BEATS</span></h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="copyAllLinks()">
+                    <i class="fas fa-copy"></i> Copiar Links
+                </button>
+                <a href="https://github.com/zTryStopMySkills/aurelia-games" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon spotify">
+                    <i class="fab fa-spotify"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Spotify</span>
+                    <span class="stat-value" id="spotify-followers">--</span>
+                    <span class="stat-change positive">+12% este mes</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon youtube">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">YouTube</span>
+                    <span class="stat-value" id="youtube-subs">--</span>
+                    <span class="stat-change positive">+8% este mes</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon instagram">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Instagram</span>
+                    <span class="stat-value" id="ig-followers">--</span>
+                    <span class="stat-change positive">+15% este mes</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon beatstars">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Beatstars</span>
+                    <span class="stat-value" id="beatstars-sales">--</span>
+                    <span class="stat-change positive">+5 este mes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-link"></i>
+                Links Directos
+            </h2>
+            <div class="links-grid">
+                <a href="https://open.spotify.com/intl-es/artist/61dzhZvMGAAfW9UGnOg7xC" class="link-card spotify" target="_blank">
+                    <i class="fab fa-spotify"></i>
+                    <span>Spotify</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                <a href="https://music.apple.com/es/artist/3lb-beats/1845952400" class="link-card apple" target="_blank">
+                    <i class="fab fa-apple"></i>
+                    <span>Apple Music</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                <a href="https://www.youtube.com/channel/UCZiKNGqkzxYu8nHpp-Hyg0Q" class="link-card youtube" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                <a href="https://audiomack.com/3lb-beats" class="link-card audiomack" target="_blank">
+                    <i class="fas fa-headphones"></i>
+                    <span>Audiomack</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+                <a href="https://www.beatstars.com/ivan3lb" class="link-card beatstars" target="_blank">
+                    <i class="fas fa-drum"></i>
+                    <span>Beatstars</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Content Generator -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-magic"></i>
+                Generador de Contenido
+            </h2>
+            <div class="generator-tabs">
+                <button class="tab-btn active" onclick="showTab('reddit')">
+                    <i class="fab fa-reddit"></i> Reddit
+                </button>
+                <button class="tab-btn" onclick="showTab('instagram')">
+                    <i class="fab fa-instagram"></i> Instagram
+                </button>
+                <button class="tab-btn" onclick="showTab('twitter')">
+                    <i class="fab fa-twitter"></i> Twitter/X
+                </button>
+                <button class="tab-btn" onclick="showTab('tiktok')">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </button>
+                <button class="tab-btn" onclick="showTab('email')">
+                    <i class="fas fa-envelope"></i> Email
+                </button>
+            </div>
+
+            <div class="tab-content" id="reddit">
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fab fa-reddit"></i> r/shareyourmusic</span>
+                        <button class="btn-copy" onclick="copyContent('reddit-post-1')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="post-body" id="reddit-post-1">
+[FEEDBACK] 3LB - Productor de Trap/Drill/Reggaeton buscando artistas 🔥
+
+¿Qué tal gente?
+
+Soy 3LB, productor de Barcelona llevando 3 años creando beats.
+Acabo de subir nuevo material y busco rappers/cantantes que quieran
+collab o simplemente necesiten beats de calidad.
+
+🎵 ESTILOS DISPONIBLES:
+• Trap oscuro tipo Metro Boomin
+• Drill UK/NY
+• Reggaeton perreo
+• Rap clásico Boom Bap
+
+💰 OFERTAS:
+• MP3 Gratis (uso no comercial con créditos)
+• Licencias desde $19.99
+• Exclusivas disponibles
+
+🎧 DÓNDE ESCUCHAR:
+• Spotify: https://open.spotify.com/intl-es/artist/61dzhZvMGAAfW9UGnOg7xC
+• YouTube: https://www.youtube.com/channel/UCZiKNGqkzxYu8nHpp-Hyg0Q
+• Beatstars: https://www.beatstars.com/ivan3lb
+
+¿Qué track os moló más? Feedback constructivo bienvenido 🙏
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fab fa-reddit"></i> r/makinghiphop</span>
+                        <button class="btn-copy" onclick="copyContent('reddit-post-2')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="post-body" id="reddit-post-2">
+[BEAT] ¿Buscas beats de Trap/Drill? Escucha esto 👇
+
+Productor español aquí. Llevo tiempo perfeccionando el sonido
+de Drill y Trap oscuro. He subido unos cuantos beats que podrían
+encajar para vuestros proyectos.
+
+🎚️ CARACTERÍSTICAS:
+• BPM: 140-150 (Drill) / 130-145 (Trap)
+• Estilo: 808s duros, hi-hats rápidos, atmósferas oscuras
+• Formatos: WAV sin pérdida + MP3
+
+💸 PRECIOS:
+• MP3: FREE (con crédito)
+• WAV: $29.99
+• Stems: $49.99
+• Exclusiva: $199-299
+
+🔗 LINKS DIRECTOS:
+• Beatstars: https://www.beatstars.com/ivan3lb
+• Spotify: https://open.spotify.com/intl-es/artist/61dzhZvMGAAfW9UGnOg7xC
+
+¿Buscáis algún estilo específico? Preguntad sin problema.
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="instagram">
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fab fa-instagram"></i> Feed Post</span>
+                        <button class="btn-copy" onclick="copyContent('ig-post')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="post-body" id="ig-post">
+🔥 BEATS DISPONIBLES AHORA 🔥
+
+¿Eres rapper/cantante y necesitas instrumentales?
+
+Tenemos:
+✅ Trap oscuro
+✅ Drill agresivo
+✅ Reggaeton perreo
+✅ Rap clásico
+
+💯 GRATIS para uso no comercial
+💰 Desde $19.99 licencias
+
+Link en bio ⬆️ o en @ivan3lb
+
+.
+.
+.
+#typebeat #trapbeats #drillbeats #reggaetonbeats #beatsforsale #freebeats #producerlife #flstudio #beatmaker #rapbeats #hiphopbeats #instrumental #beats #produccionmusical
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fab fa-instagram"></i> Story Ideas</span>
+                    </div>
+                    <div class="post-body">
+                        <ul class="story-ideas">
+                            <li>🎹 Behind the beat - mostrar DAW</li>
+                            <li>🔊 Before/After de mezcla</li>
+                            <li>💬 "Type beat" del día</li>
+                            <li>🎵 Preview de nuevo beat (15s)</li>
+                            <li>📊 Stats mensuales</li>
+                            <li>🤝 Collab announcement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="twitter">
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fab fa-twitter"></i> Tweet</span>
+                        <button class="btn-copy" onclick="copyContent('twitter-post')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="post-body" id="twitter-post">
+🎵 BEATS GRATIS + LICENCIAS ECONÓMICAS 🎵
+
+Productor de Trap | Drill | Reggaeton | Rap
+
+🔥 +50 beats disponibles
+💯 MP3 gratis (uso no comercial)
+💰 Licencias desde $19.99
+
+Escucha aquí 👇
+🎧 https://www.beatstars.com/ivan3lb
+📺 https://www.youtube.com/channel/UCZiKNGqkzxYu8nHpp-Hyg0Q
+
+DM abierto para collabs 🤝
+
+#beats #producer #trap #drill #reggaeton
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="tiktok">
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fab fa-tiktok"></i> Script de Video</span>
+                        <button class="btn-copy" onclick="copyContent('tiktok-script')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="post-body" id="tiktok-script">
+🎬 ESCENA 1 (0-5s):
+- Pantalla del DAW mostrando beat
+- Texto overlay: "¿Necesitas beats? 🔥"
+- Sonido: Intro del beat
+
+🎬 ESCENA 2 (5-10s):
+- Lista apareciendo:
+  • Trap
+  • Drill  
+  • Reggaeton
+- Texto: "GRATIS para usar 👇"
+- Sonido: Build up
+
+🎬 ESCENA 3 (10-15s):
+- Pantalla negra con links
+- 🎧 Beatstars: ivan3lb
+- 📺 YouTube: 3LB Beats
+- 💰 Desde $19.99
+- Sonido: Drop del beat
+
+HASHTAGS:
+#beats #freebeats #trapbeats #drillbeats #typebeat #beatmaker #producer #reggaetonbeats #rapbeats
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="email">
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-platform"><i class="fas fa-envelope"></i> Email Template</span>
+                        <button class="btn-copy" onclick="copyContent('email-template')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <div class="post-body" id="email-template">
+Asunto: Collab? Beats de Trap/Drill para ti 🎵
+
+Hola [Nombre],
+
+Me llamo 3LB, soy productor de Barcelona especializado en Trap,
+Drill y Reggaeton. Llevo tiempo siguiendo tu música y me parece
+que tu flow encaja perfecto con mi estilo.
+
+Tengo un catálogo de +50 beats disponibles, y me encantaría
+que probaras algunos. Ofrezco:
+
+✅ MP3 GRATIS para uso no comercial (solo me mencionas)
+✅ 30% descuento en tu primera licencia
+✅ Posibilidad de exclusivas si el tema tiene potencial
+
+Mis beats:
+🎧 Beatstars: https://www.beatstars.com/ivan3lb
+🎵 Spotify: https://open.spotify.com/intl-es/artist/61dzhZvMGAAfW9UGnOg7xC
+📺 YouTube: https://www.youtube.com/channel/UCZiKNGqkzxYu8nHpp-Hyg0Q
+
+¿Te interesa? Mándame un mail y te paso 3 beats gratis
+para que pruebes sin compromiso.
+
+Un saludo,
+Ivan "3LB"
+Productor | 3LB Beats
+📧 ivan3lb@email.com
+🔗 https://www.beatstars.com/ivan3lb
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt"></i>
+                Calendario Semanal
+            </h2>
+            <div class="calendar">
+                <div class="calendar-day">
+                    <span class="day-name">LUN</span>
+                    <div class="day-task">
+                        <i class="fab fa-reddit"></i>
+                        <span>r/shareyourmusic</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <span class="day-name">MAR</span>
+                    <div class="day-task">
+                        <i class="fab fa-instagram"></i>
+                        <span>Story + Feed</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <span class="day-name">MIÉ</span>
+                    <div class="day-task">
+                        <i class="fab fa-twitter"></i>
+                        <span>Tweet/Thread</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <span class="day-name">JUE</span>
+                    <div class="day-task">
+                        <i class="fab fa-reddit"></i>
+                        <span>r/makinghiphop</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <span class="day-name">VIE</span>
+                    <div class="day-task">
+                        <i class="fab fa-tiktok"></i>
+                        <span>Video TikTok</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <span class="day-name">SÁB</span>
+                    <div class="day-task">
+                        <i class="fab fa-reddit"></i>
+                        <span>r/trapproduction</span>
+                    </div>
+                </div>
+                <div class="calendar-day highlight">
+                    <span class="day-name">DOM</span>
+                    <div class="day-task">
+                        <i class="fas fa-users"></i>
+                        <span>Outreach (5 artistas)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Outreach Tracker -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-address-book"></i>
+                Outreach Tracker
+            </h2>
+            <div class="tracker-controls">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="outreach-progress" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="outreach-text">0 / 20 artistas este mes</span>
+            </div>
+            
+            <div class="tracker-form">
+                <input type="text" id="artist-name" placeholder="Nombre del artista">
+                <input type="text" id="artist-handle" placeholder="@handle">
+                <select id="artist-platform">
+                    <option value="Instagram">Instagram</option>
+                    <option value="Spotify">Spotify</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="YouTube">YouTube</option>
+                </select>
+                <button class="btn btn-primary" onclick="addArtist()">
+                    <i class="fas fa-plus"></i> Añadir
+                </button>
+            </div>
+
+            <div class="artists-list" id="artists-list">
+                <!-- Artists will be added here -->
+                <div class="empty-state">
+                    <i class="fas fa-users"></i>
+                    <p>No hay artistas añadidos aún</p>
+                    <span>Empieza añadiendo tu primer contacto arriba</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i>
+                Recursos
+            </h2>
+            <div class="resources-grid">
+                <a href="engagement-organico.md" class="resource-card" target="_blank">
+                    <i class="fas fa-heart"></i>
+                    <h3>Guía Engagement Orgánico</h3>
+                    <p>Cómo conectar con artistas sin spammear</p>
+                </a>
+                <a href="artistas-objetivo.md" class="resource-card" target="_blank">
+                    <i class="fas fa-search"></i>
+                    <h3>Cómo Encontrar Artistas</h3>
+                    <p>Dónde buscar talento emergente</p>
+                </a>
+                <a href="promo-kit.md" class="resource-card" target="_blank">
+                    <i class="fas fa-toolbox"></i>
+                    <h3>Kit Completo</h3>
+                    <p>Todos los mensajes y templates</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🎵 3LB Beats Dashboard | Creado para impulsar tu música</p>
+            <p class="footer-links">
+                <a href="https://www.beatstars.com/ivan3lb" target="_blank">Beatstars</a> •
+                <a href="https://open.spotify.com/intl-es/artist/61dzhZvMGAAfW9UGnOg7xC" target="_blank">Spotify</a> •
+                <a href="https://www.youtube.com/channel/UCZiKNGqkzxYu8nHpp-Hyg0Q" target="_blank">YouTube</a>
+            </p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">¡Copiado!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
